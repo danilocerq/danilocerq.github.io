@@ -19,15 +19,17 @@
 <meta name="author" content="Danilo Cerqueira">
 <link rel="canonical" href="https://danilocerq.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='224' fill='%23000'/%3E%3Cpath fill='%233E3E3C' d='M174 799H291L364 455H247Z'/%3E%3Cpath fill='%2381807B' d='M334 799H490L588 340H432Z'/%3E%3Cpath fill='%23F4F2EC' d='M533 799H728L850 225H655Z'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #000000; --card: #15171B; --card-2: #1B1E23; --ink: #ECEDEF; --muted: #A0A6AF; --soft: #767C86;
-    --line: rgba(255,255,255,0.08); --line-2: rgba(255,255,255,0.14); --accent: #C8775A; --accent-ink: #E09A7F;
+    --bg: #000000; --card: #0B0B0A; --card-2: #141412; --ink: #F4F2EC; --muted: #A9A7A1; --soft: #8F8D87;
+    --line: rgba(244,242,236,0.10); --line-2: rgba(244,242,236,0.18); --accent: #F4F2EC; --accent-ink: #A9A7A1;
+    --serif: "Instrument Serif", Georgia, serif; --grotesk: "Space Grotesk", Inter, sans-serif;
     --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
-    --wrap: 1120px; --gutter: 32px;
+    --wrap: 1200px; --gutter: 32px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; scroll-padding-top: 76px; }
@@ -173,6 +175,110 @@
   footer { border-top: 1px solid var(--line); padding: 32px 0 48px; font-size: 13px; color: var(--soft); font-family: var(--mono); }
   footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
+
+  /* ===== redesign: identidade Inexorable + serifada + movimento sutil ===== */
+  nav .brand { display: inline-flex; align-items: flex-end; gap: 10px; font-family: var(--grotesk); font-weight: 600; font-size: 17px; }
+  nav .brand svg { width: 30px; height: 25px; flex: none; }
+  nav .links { gap: 28px; font-family: var(--mono); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; }
+  nav .links a::before { content: "/"; }
+  .langs { border-radius: 0; }
+  .hero { position: relative; padding: 72px 0 40px; background-image: linear-gradient(rgba(244,242,236,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(244,242,236,0.035) 1px, transparent 1px); background-size: 64px 64px; background-position: center top; }
+  .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 160px; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
+  .hero .wrap { position: relative; z-index: 1; }
+  .hero .grid { grid-template-columns: 1fr 360px; gap: 64px; align-items: end; }
+  .eyebrow, .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--soft); }
+  .hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(52px, 8vw, 108px); line-height: 0.95; letter-spacing: -0.025em; margin-top: 26px; }
+  .hero h1 em { color: var(--muted); }
+  .hero .lead { font-size: 18px; margin-top: 28px; max-width: 600px; }
+  .btn { border-radius: 0; font-family: var(--grotesk); font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; padding: 15px 22px; background: rgba(10,10,10,0.8); border-color: #3E3E3C; transition: background .2s, border-color .2s; }
+  .btn:hover { background: var(--card-2); border-color: var(--soft); }
+  .btn.primary { font-weight: 600; }
+  .portrait > img { aspect-ratio: auto; height: 440px; border-radius: 0; filter: grayscale(1) contrast(1.05); border-color: #2A2A28; }
+  .certline { margin-top: 14px; gap: 8px; }
+  .certline img { height: 34px; width: auto; border: 0; filter: none; aspect-ratio: auto; border-radius: 0; }
+  .certline span { display: none; }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 64px; }
+  .stat .ln { height: 1px; background: #81807B; margin-bottom: 22px; transform-origin: left; transform: scaleX(0); transition: transform 1.4s cubic-bezier(.2,.7,.2,1); }
+  .stats.in .stat .ln { transform: scaleX(1); }
+  .stats .stat:nth-child(2) .ln { transition-delay: .15s; } .stats .stat:nth-child(3) .ln { transition-delay: .3s; } .stats .stat:nth-child(4) .ln { transition-delay: .45s; }
+  .stat .k { font-family: var(--mono); font-size: 11px; letter-spacing: 2px; color: var(--soft); }
+  .stat .v { font-family: var(--serif); font-size: 56px; line-height: 1; margin-top: 12px; font-variant-numeric: tabular-nums; }
+  .stat .l { font-size: 13px; color: var(--soft); margin-top: 8px; }
+  .sec-title { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 4.6vw, 60px); letter-spacing: -0.02em; line-height: 1.02; margin-top: 14px; }
+  .lineage { border-radius: 0; background: var(--card); }
+  .lineage .node rect { fill: var(--card-2); }
+  .lineage a.node:hover rect, .lineage a.node:focus rect { stroke: var(--ink); fill: #1C1C1A; }
+  .lineage .layer rect { fill: rgba(244,242,236,0.05); stroke: rgba(244,242,236,0.22); }
+  .lineage .n, .lineage .layer text { fill: var(--muted); }
+  .case .num { font-size: 12px; letter-spacing: 3px; color: var(--soft); }
+  .case h3 { font-family: var(--serif); font-weight: 400; font-size: 40px; letter-spacing: -0.015em; line-height: 1.05; }
+  .fact .v { font-family: var(--serif); font-weight: 400; font-size: 44px; }
+  .decisions li { border-radius: 0; background: var(--card); }
+  .decisions li::before { color: var(--soft); }
+  .shot { border-radius: 0; }
+  .callout { border-radius: 0; background: var(--card); border-color: var(--line-2); }
+  .chart { border-radius: 0; }
+  .track .bar.pos { background: var(--ink); }
+  .job .org { letter-spacing: 2px; color: var(--soft); }
+  .job h4 { font-family: var(--serif); font-weight: 400; font-size: 28px; letter-spacing: -0.01em; }
+  .job li::before { background: #81807B; }
+  .about .card { border-radius: 0; }
+  .about .chips li { border-radius: 0; }
+  .sublabel { font-family: var(--mono); font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--soft); }
+  .xp-label { margin-top: 44px; }
+  .xp { margin-top: 16px; }
+  .edu { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 64px; }
+  .edu-col .sublabel { padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .edu-item { padding: 24px 0; }
+  .edu-item .org { font-family: var(--mono); font-size: 12px; letter-spacing: 2px; color: var(--soft); }
+  .edu-item h4 { font-family: var(--serif); font-weight: 400; font-size: 28px; letter-spacing: -0.01em; margin-top: 4px; }
+  .subjects { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .subjects li { font-size: 13px; padding: 6px 12px; border: 1px solid var(--line-2); color: var(--muted); }
+  .certs { list-style: none; }
+  .certs li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+  .certs small { font-family: var(--mono); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--soft); white-space: nowrap; }
+  /* entrada suave ao rolar (só com JS; sem JS tudo aparece normal) */
+  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } .stat .ln { transform: none; transition: none; } }
+
+
+  /* ===== movimento extra ===== */
+  nav { position: sticky; }
+  .progress { position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%; background: var(--ink); transform-origin: left; transform: scaleX(0); }
+  .js .hero h1 .w { display: inline-block; opacity: 0; transform: translateY(0.35em); filter: blur(6px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1), filter .9s; }
+  .js .hero.ready h1 .w { opacity: 1; transform: none; filter: none; }
+  .js .hero .eyebrow, .js .hero .lead, .js .hero .cta { opacity: 0; transform: translateY(14px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+  .js .hero.ready .eyebrow { opacity: 1; transform: none; }
+  .js .hero.ready .lead { opacity: 1; transform: none; transition-delay: .55s; }
+  .js .hero.ready .cta { opacity: 1; transform: none; transition-delay: .7s; }
+  .js .portrait > img { clip-path: inset(100% 0 0 0); transition: clip-path 1.4s cubic-bezier(.7,0,.2,1) .2s; }
+  .js .hero.ready .portrait > img { clip-path: inset(0 0 0 0); }
+  .js .certline img { opacity: 0; transform: scale(.8); transition: opacity .6s, transform .6s cubic-bezier(.2,.7,.2,1.4); }
+  .js .hero.ready .certline img { opacity: 1; transform: none; }
+  .js .hero.ready .certline img:nth-child(1) { transition-delay: 1.1s; } .js .hero.ready .certline img:nth-child(2) { transition-delay: 1.2s; }
+  .js .hero.ready .certline img:nth-child(3) { transition-delay: 1.3s; } .js .hero.ready .certline img:nth-child(4) { transition-delay: 1.4s; }
+  .marquee { overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 18px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+  .marquee-track { display: flex; width: max-content; animation: marquee 48s linear infinite; }
+  .marquee-track > div { display: flex; }
+  .marquee span { font-family: var(--mono); font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--soft); padding: 0 28px; white-space: nowrap; }
+  .marquee span::after { content: ""; display: inline-block; width: 5px; height: 5px; background: #3E3E3C; margin-left: 56px; vertical-align: middle; transform: skewX(-12deg); }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  .js .stagger > * { opacity: 0; transform: translateY(14px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+  .js .stagger.in > * { opacity: 1; transform: none; }
+  .js .shot { clip-path: inset(0 0 100% 0); transition: clip-path 1.2s cubic-bezier(.7,0,.2,1); }
+  .js .shot.in { clip-path: inset(0 0 0 0); }
+  .btn .arr { display: inline-block; transition: transform .25s; }
+  .btn:hover .arr { transform: translate(2px, -2px); }
+  .btn.down:hover .arr { transform: translateY(3px); }
+  .decisions li { transition: border-color .25s, background .25s, transform .25s; }
+  .decisions li:hover { border-color: var(--line-2); background: var(--card-2); transform: translateX(4px); }
+  @media (prefers-reduced-motion: reduce) {
+    .js .hero h1 .w, .js .hero .eyebrow, .js .hero .lead, .js .hero .cta, .js .certline img, .js .stagger > * { opacity: 1; transform: none; filter: none; transition: none; }
+    .js .portrait > img, .js .shot { clip-path: none; transition: none; }
+    .marquee-track { animation: none; } .progress { display: none; }
+  }
   @media (max-width: 900px) {
     :root { --gutter: 16px; }
     nav .links { display: none; }
@@ -198,14 +304,26 @@
     .chart td { font-size: 13px; }
     .job { grid-template-columns: 1fr; gap: 6px; }
     .about .grid { grid-template-columns: 1fr; gap: 32px; }
+    .hero { padding: 40px 0 24px; }
+    .hero .grid { gap: 28px; }
+    .portrait { width: 140px; }
+    .portrait > img { height: 175px; }
+    .portrait img { border-radius: 0; }
+    .certline { flex-wrap: nowrap; width: max-content; }
+    .edu { grid-template-columns: 1fr; gap: 40px; margin-top: 48px; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; margin-top: 48px; }
+    .stat .v { font-size: 44px; }
+    .case h3 { font-size: 32px; }
+    .fact .v { font-size: 32px; }
   }
 </style>
 </head>
 <body>
 
 <nav>
+  <div class="progress" aria-hidden="true"></div>
   <div class="wrap">
-    <a class="brand" href="#topo">Danilo Cerqueira</a>
+    <a class="brand" href="#topo"><svg viewBox="0 0 676 574" aria-hidden="true"><path fill="#3E3E3C" d="M0 574H117L190 230H73Z"/><path fill="#81807B" d="M160 574H316L414 115H258Z"/><path fill="#F4F2EC" d="M359 574H554L676 0H481Z"/></svg><span>Danilo Cerqueira</span></a>
     <div class="right">
       <div class="links">
         <a href="#pipeline"><span lang="pt">Projetos</span><span lang="en">Projects</span></a>
@@ -225,18 +343,20 @@
   <div class="wrap grid">
     <div>
       <div class="eyebrow"><span lang="pt">Analytics Engineer · Rio de Janeiro</span><span lang="en">Analytics Engineer · Rio de Janeiro, Brazil</span></div>
-      <h1><span lang="pt">A métrica certa importa mais que o algoritmo.</span><span lang="en">The right metric matters more than the algorithm.</span></h1>
+      <h1><span lang="pt">A métrica <em>certa</em> importa mais que o algoritmo.</span><span lang="en">The <em>right</em> metric matters more than the algorithm.</span></h1>
       <p class="lead">
         <span lang="pt">Construo dados de ponta a ponta no Databricks: da ingestão ao dashboard, ao modelo e ao assistente de IA. Numa previsão de demanda, os modelos que pareciam mais precisos item a item <b>erravam de 7% a 11% para baixo na soma</b>. Mostrar isso valeu mais que qualquer ganho de acurácia.</span>
         <span lang="en">I build data end to end on Databricks: from ingestion to dashboards, models and AI assistants. In a demand forecast, the models that looked most accurate item by item <b>were 7% to 11% too low in total</b>. Showing that was worth more than any accuracy gain.</span>
       </p>
       <div class="cta">
-        <a class="btn primary" href="#pipeline"><span lang="pt">Ver os projetos</span><span lang="en">See the projects</span></a>
-        <a class="btn" href="https://www.linkedin.com/in/danilocerqueiradados" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a class="btn" lang="pt" href="assets/curriculo-danilo-cerqueira.pdf" target="_blank" rel="noopener">Currículo ↓</a><a class="btn" lang="en" href="assets/resume-danilo-cerqueira-en.pdf" target="_blank" rel="noopener">Resume ↓</a>
-        <a class="btn" lang="pt" href="assets/portfolio-danilo-cerqueira.pdf" target="_blank" rel="noopener">Portfólio em PDF ↓</a><a class="btn" lang="en" href="assets/portfolio-danilo-cerqueira-en.pdf" target="_blank" rel="noopener">Portfolio PDF ↓</a>
+        <a class="btn primary" href="#pipeline"><span lang="pt">Ver os projetos</span><span lang="en">See the projects</span> <span class="arr">→</span></a>
+        <a class="btn" href="https://www.linkedin.com/in/danilocerqueiradados" target="_blank" rel="noopener">LinkedIn <span class="arr">↗</span></a>
+        <a class="btn down" lang="pt" href="assets/curriculo-danilo-cerqueira.pdf" target="_blank" rel="noopener">Currículo <span class="arr">↓</span></a><a class="btn down" lang="en" href="assets/resume-danilo-cerqueira-en.pdf" target="_blank" rel="noopener">Resume <span class="arr">↓</span></a>
+        <a class="btn down" lang="pt" href="assets/portfolio-danilo-cerqueira.pdf" target="_blank" rel="noopener">Portfólio em PDF <span class="arr">↓</span></a><a class="btn down" lang="en" href="assets/portfolio-danilo-cerqueira-en.pdf" target="_blank" rel="noopener">Portfolio PDF <span class="arr">↓</span></a>
       </div>
-      <div class="certline">
+    </div>
+    <div class="portrait"><img src="assets/retrato.webp" alt="Danilo Cerqueira">
+        <div class="certline">
         <img src="assets/badge-databricks-de.webp" alt="Databricks Certified Data Engineer Associate">
         <img src="assets/badge-databricks-da.webp" alt="Databricks Certified Data Analyst Associate">
         <img src="assets/badge-claude-developer.webp" alt="Claude Certified Developer">
@@ -244,20 +364,31 @@
         <span>2x Databricks &amp; 2x Claude Certified</span>
       </div>
     </div>
-    <div class="portrait"><img src="assets/retrato.webp" alt="Danilo Cerqueira"></div>
+  </div>
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat"><div class="ln"></div><div class="k"><span lang="pt">01 / PLATAFORMA</span><span lang="en">01 / PLATFORM</span></div><div class="v"><span data-count="800">800</span>+</div><div class="l"><span lang="pt">testes de dados no dbt</span><span lang="en">data tests in dbt</span></div></div>
+      <div class="stat"><div class="ln"></div><div class="k">02 / POWER BI</div><div class="v"><span data-count="38">38</span></div><div class="l"><span lang="pt">medidas DAX validadas</span><span lang="en">validated DAX measures</span></div></div>
+      <div class="stat"><div class="ln"></div><div class="k"><span lang="pt">03 / PREVISÃO</span><span lang="en">03 / FORECAST</span></div><div class="v"><span data-count="6054">6.054</span></div><div class="l"><span lang="pt">séries produto × local</span><span lang="en">product × location series</span></div></div>
+      <div class="stat"><div class="ln"></div><div class="k">04 / RAG</div><div class="v"><span data-count="815">815</span></div><div class="l"><span lang="pt">trechos indexados</span><span lang="en">indexed chunks</span></div></div>
+    </div>
   </div>
 </header>
 
+<div class="marquee" aria-label="Stack: Databricks, dbt, PySpark, Delta Lake, Unity Catalog, SQL, Python, Power BI, DAX, Snowflake, XGBoost, scikit-learn, Vector Search, LLM · RAG, Streamlit, CI/CD">
+  <div class="marquee-track" aria-hidden="true"><div><span>Databricks</span><span>dbt</span><span>PySpark</span><span>Delta Lake</span><span>Unity Catalog</span><span>SQL</span><span>Python</span><span>Power BI</span><span>DAX</span><span>Snowflake</span><span>XGBoost</span><span>scikit-learn</span><span>Vector Search</span><span>LLM · RAG</span><span>Streamlit</span><span>CI/CD</span></div><div><span>Databricks</span><span>dbt</span><span>PySpark</span><span>Delta Lake</span><span>Unity Catalog</span><span>SQL</span><span>Python</span><span>Power BI</span><span>DAX</span><span>Snowflake</span><span>XGBoost</span><span>scikit-learn</span><span>Vector Search</span><span>LLM · RAG</span><span>Streamlit</span><span>CI/CD</span></div></div>
+</div>
+
 <section class="block" id="pipeline">
   <div class="wrap">
-    <div class="kicker">pipeline</div>
-    <h2 class="sec-title"><span lang="pt">Um pipeline, quatro entregas</span><span lang="en">One pipeline, four deliverables</span></h2>
-    <p class="sec-lead">
+    <div class="kicker reveal">pipeline</div>
+    <h2 class="sec-title reveal"><span lang="pt">Um pipeline, quatro entregas</span><span lang="en">One pipeline, four deliverables</span></h2>
+    <p class="sec-lead reveal">
       <span lang="pt">Os quatro projetos foram construídos em time para uma rede de varejo náutico com lojas e centros de distribuição, e um alimenta o outro: a plataforma é a base do dashboard, da previsão e do assistente.</span>
       <span lang="en">All four projects were built as a team for a nautical retail chain with stores and distribution centers, and they feed each other: the platform is the foundation for the dashboard, the forecast and the assistant.</span>
     </p>
 
-    <div class="lineage">
+    <div class="lineage reveal">
       <!-- desktop: fluxo da esquerda para a direita -->
       <svg class="desk" viewBox="0 0 1000 380" role="img" aria-label="Linhagem: ERP e API do Banco Central alimentam a plataforma de dados, que alimenta o Power BI, a previsão de demanda e o assistente RAG">
         <text class="grp" x="0" y="24"><tspan lang="pt">FONTES</tspan><tspan lang="en">SOURCES</tspan></text>
@@ -343,7 +474,7 @@
 
   <div class="wrap">
     <!-- 01 plataforma -->
-    <article class="case" id="case-01">
+    <article class="case reveal" id="case-01">
       <aside>
         <div class="num">01</div>
         <h3><span lang="pt">Plataforma de dados</span><span lang="en">Data platform</span></h3>
@@ -360,7 +491,7 @@
         <p><span lang="pt">Os dados da rede estavam num ERP SQL Server e numa API externa de câmbio. Antes de qualquer dashboard ou modelo, era preciso uma base única, testada e com dados pessoais protegidos, em ambientes separados de desenvolvimento e produção.</span><span lang="en">The chain's data lived in a SQL Server ERP and an external FX-rate API. Before any dashboard or model, it needed a single, tested foundation with personal data protected, in separate development and production environments.</span></p>
 
         <h4><span lang="pt">Decisões</span><span lang="en">Decisions</span></h4>
-        <ol class="decisions">
+        <ol class="decisions stagger">
           <li><p class="d"><span lang="pt">Mascarar CPF e e-mail já na camada Bronze.</span><span lang="en">Mask personal IDs and emails right at the Bronze layer.</span></p>
               <p class="why"><span lang="pt">O job diário confere se todas as tabelas chegaram, aplica o mascaramento por grupo de acesso e só então roda a transformação. Dado pessoal não circula sem proteção em nenhuma camada.</span><span lang="en">The daily job checks that every table arrived, applies masking by access group and only then runs the transformation. Personal data never moves unprotected through any layer.</span></p></li>
           <li><p class="d"><span lang="pt">Gerar o YAML dos jobs a partir da lista de tabelas.</span><span lang="en">Generate the job YAML from the table list.</span></p>
@@ -383,7 +514,7 @@
     </article>
 
     <!-- 02 power bi -->
-    <article class="case" id="case-02">
+    <article class="case reveal" id="case-02">
       <aside>
         <div class="num">02</div>
         <h3><span lang="pt">Dashboard executivo em Power BI</span><span lang="en">Executive dashboard in Power BI</span></h3>
@@ -400,7 +531,7 @@
         <p><span lang="pt">A liderança precisava acompanhar vendas, pedidos, clientes e regiões sem depender de consultas técnicas, e confiando nos números que via.</span><span lang="en">Leadership needed to follow sales, orders, customers and regions without relying on technical queries, and trusting the numbers they saw.</span></p>
 
         <h4><span lang="pt">Decisões</span><span lang="en">Decisions</span></h4>
-        <ol class="decisions">
+        <ol class="decisions stagger">
           <li><p class="d"><span lang="pt">Planejar antes de abrir o Power BI.</span><span lang="en">Plan before opening Power BI.</span></p>
               <p class="why"><span lang="pt">Arquitetura de dados, wireframes de cada página e guia visual vieram primeiro, para decidir o que mostrar antes de gastar tempo construindo.</span><span lang="en">Data architecture, page wireframes and a visual guide came first, to agree on what to show before spending time building.</span></p></li>
           <li><p class="d"><span lang="pt">Cada medida refeita por outra pessoa do time, contra SQL.</span><span lang="en">Every measure re-checked by another teammate, against SQL.</span></p>
@@ -422,7 +553,7 @@
     </article>
 
     <!-- 03 previsão de demanda: o caso mais profundo -->
-    <article class="case" id="case-03">
+    <article class="case reveal" id="case-03">
       <aside>
         <div class="num">03</div>
         <h3><span lang="pt">Previsão de demanda por produto e loja</span><span lang="en">Demand forecast by product and store</span></h3>
@@ -439,7 +570,7 @@
         <p><span lang="pt">Prever a demanda dos próximos 3 meses para cada produto em cada loja e centro de distribuição, numa base em que metade dos casos não tem venda nenhuma. A previsão alimenta compra e reposição.</span><span lang="en">Forecast the next 3 months of demand for every product in every store and distribution center, in a dataset where half the cases have no sales at all. The forecast drives purchasing and replenishment.</span></p>
 
         <h4><span lang="pt">Decisões</span><span lang="en">Decisions</span></h4>
-        <ol class="decisions">
+        <ol class="decisions stagger">
           <li><p class="d"><span lang="pt">Prever a partir da categoria na loja, não do histórico de cada produto.</span><span lang="en">Forecast from the category in each store, not from each product's history.</span></p>
               <p class="why"><span lang="pt">A análise exploratória mostrou que o histórico de um produto não prevê a venda seguinte. O nível da categoria na loja, a sazonalidade e a tendência, sim. Isso virou um baseline estatístico com limites de 75% e 90% que se confirmaram na prática (75,2% e 89,8% de cobertura).</span><span lang="en">Exploratory analysis showed a product's own history doesn't predict its next sale, while the category level in the store, seasonality and trend do. That became a statistical baseline whose 75% and 90% intervals held up in practice (75.2% and 89.8% coverage).</span></p></li>
           <li><p class="d"><span lang="pt">Medir o viés, e não só o erro.</span><span lang="en">Measure bias, not just error.</span></p>
@@ -476,7 +607,7 @@
     </article>
 
     <!-- 04 rag -->
-    <article class="case" id="case-04">
+    <article class="case reveal" id="case-04">
       <aside>
         <div class="num">04</div>
         <h3><span lang="pt">Assistente RAG sobre a documentação</span><span lang="en">RAG assistant over the docs</span></h3>
@@ -493,7 +624,7 @@
         <p><span lang="pt">A documentação técnica da plataforma tinha 29 documentos. Encontrar a resposta certa levava tempo, principalmente no onboarding, e um assistente de IA não podia, em hipótese nenhuma, expor dados operacionais.</span><span lang="en">The platform's technical documentation had 29 documents. Finding the right answer took time, especially during onboarding, and an AI assistant could never expose operational data.</span></p>
 
         <h4><span lang="pt">Decisões</span><span lang="en">Decisions</span></h4>
-        <ol class="decisions">
+        <ol class="decisions stagger">
           <li><p class="d"><span lang="pt">Bloquear perguntas sobre dados operacionais antes da busca.</span><span lang="en">Block questions about operational data before retrieval.</span></p>
               <p class="why"><span lang="pt">Em vez de confiar só no prompt, um guardrail barra esse tipo de pergunta antes de qualquer contexto ser recuperado. Um health check testa, com a identidade do próprio assistente, se ela alcança o Data Warehouse: segurança verificada, não presumida.</span><span lang="en">Rather than relying on the prompt alone, a guardrail stops those questions before any context is retrieved. A health check tests, using the assistant's own identity, whether it can reach the Data Warehouse: security verified, not assumed.</span></p></li>
           <li><p class="d"><span lang="pt">Dividir por seção, levando o caminho de títulos para cada trecho.</span><span lang="en">Chunk by section, carrying the heading path into each chunk.</span></p>
@@ -515,12 +646,13 @@
 
 <section class="block" id="experiencia">
   <div class="wrap">
-    <div class="kicker"><span lang="pt">experiência</span><span lang="en">experience</span></div>
-    <h2 class="sec-title"><span lang="pt">Comecei do lado de quem usa o dado.</span><span lang="en">I started on the side of the people who use the data.</span></h2>
-    <p class="sec-lead"><span lang="pt">Por isso construo pensando em quem de fato vai ler o resultado. Tecnólogo em Ciência de Dados, inglês fluente.</span><span lang="en">That's why I build for the people who will actually read the result. Data Science graduate, fluent in English.</span></p>
+    <div class="kicker reveal"><span lang="pt">experiência</span><span lang="en">experience</span></div>
+    <h2 class="sec-title reveal"><span lang="pt">Comecei do lado de quem usa o dado.</span><span lang="en">I started on the side of the people who use the data.</span></h2>
+    <p class="sec-lead reveal"><span lang="pt">Por isso construo pensando em quem de fato vai ler o resultado. Tecnólogo em Ciência de Dados, inglês fluente.</span><span lang="en">That's why I build for the people who will actually read the result. Data Science graduate, fluent in English.</span></p>
+    <div class="sublabel xp-label"><span lang="pt">experiência profissional</span><span lang="en">professional experience</span></div>
     <div class="xp">
-      <div class="job">
-        <div class="when"><span lang="pt">dez 2026 – atual</span><span lang="en">Dec 2026 – present</span><br><span lang="pt">remoto</span><span lang="en">remote</span></div>
+      <div class="job reveal">
+        <div class="when"><span lang="pt">nov 2026 – atual</span><span lang="en">Nov 2026 – present</span><br><span lang="pt">remoto</span><span lang="en">remote</span></div>
         <div>
           <div class="org">INEXORABLE LABS</div>
           <h4>Analytics Engineer · <span lang="pt">Independente</span><span lang="en">Independent</span></h4>
@@ -529,11 +661,11 @@
           </ul>
         </div>
       </div>
-      <div class="job">
+      <div class="job reveal">
         <div class="when"><span lang="pt">mai 2026 – nov 2026</span><span lang="en">May 2026 – Nov 2026</span><br><span lang="pt">remoto</span><span lang="en">remote</span></div>
         <div>
           <div class="org">INDICIUM AI</div>
-          <h4>Analytics Engineer Trainee · <span lang="pt">Programa Lighthouse</span><span lang="en">Lighthouse Program</span></h4>
+          <h4>Analytics Engineer · <span lang="pt">Programa Lighthouse</span><span lang="en">Lighthouse Program</span></h4>
           <ul>
             <li><span lang="pt"><b>Time Athena:</b> os quatro projetos acima, com a previsão de demanda como minha frente principal.</span><span lang="en"><b>Team Athena:</b> the four projects above, with the demand forecast as my main workstream.</span></li>
             <li><span lang="pt"><b>Time Sirius:</b> automação Snowflake → Google Sheets que levou a atualização diária de ~15 min para ~20 s (−98%), validada em 942 tasks sem divergência.</span><span lang="en"><b>Team Sirius:</b> a Snowflake → Google Sheets automation that cut the daily refresh from ~15 min to ~20 s (−98%), validated on 942 tasks with zero mismatches.</span></li>
@@ -541,7 +673,7 @@
           </ul>
         </div>
       </div>
-      <div class="job">
+      <div class="job reveal">
         <div class="when"><span lang="pt">nov 2025 – mai 2026</span><span lang="en">Nov 2025 – May 2026</span></div>
         <div>
           <div class="org">DATA MUNDO</div>
@@ -552,23 +684,32 @@
           </ul>
         </div>
       </div>
-      <div class="job">
-        <div class="when">2024 – 2026</div>
-        <div>
-          <div class="org">UNINTER</div>
-          <h4><span lang="pt">Tecnólogo em Ciência de Dados</span><span lang="en">Undergraduate degree in Data Science (Technologist)</span></h4>
-        </div>
-      </div>
-      <div class="job">
-        <div class="when"><span lang="pt">certificações</span><span lang="en">certifications</span></div>
-        <div>
-          <ul>
-            <li>Databricks Certified Data Engineer Associate</li>
-            <li>Databricks Certified Data Analyst Associate</li>
-            <li>Claude Certified Developer · Foundations (Anthropic)</li>
-            <li>Claude Certified Associate · Foundations (Anthropic)</li>
+    </div>
+    <div class="edu">
+      <div class="edu-col reveal">
+        <div class="sublabel"><span lang="pt">formação</span><span lang="en">education</span></div>
+        <div class="edu-item">
+          <div class="org">UNINTER · 2024 – 2026</div>
+          <h4><span lang="pt">Tecnólogo em Ciência de Dados</span><span lang="en">Data Science degree (Technologist)</span></h4>
+          <ul class="subjects stagger">
+            <li>Machine Learning</li>
+            <li>Deep Learning</li>
+            <li><span lang="pt">Visão Computacional</span><span lang="en">Computer Vision</span></li>
+            <li><span lang="pt">Processamento de Linguagem Natural</span><span lang="en">Natural Language Processing</span></li>
+            <li><span lang="pt">Aprendizado por Reforço</span><span lang="en">Reinforcement Learning</span></li>
+            <li>Big Data</li>
+            <li>Cloud Computing</li>
           </ul>
         </div>
+      </div>
+      <div class="edu-col reveal">
+        <div class="sublabel"><span lang="pt">certificações</span><span lang="en">certifications</span></div>
+        <ul class="certs stagger">
+          <li><span>Data Engineer Associate</span><small>Databricks</small></li>
+          <li><span>Data Analyst Associate</span><small>Databricks</small></li>
+          <li><span>Claude Certified Developer · Foundations</span><small>Anthropic</small></li>
+          <li><span>Claude Certified Associate · Foundations</span><small>Anthropic</small></li>
+        </ul>
       </div>
     </div>
   </div>
@@ -578,8 +719,8 @@
   <div class="wrap">
     <div class="grid">
       <div class="story">
-        <div class="kicker"><span lang="pt">me conheça melhor</span><span lang="en">get to know me</span></div>
-        <h2 class="sec-title"><span lang="pt">Quase fui para a Psicologia.</span><span lang="en">I almost went into Psychology.</span></h2>
+        <div class="kicker reveal"><span lang="pt">me conheça melhor</span><span lang="en">get to know me</span></div>
+        <h2 class="sec-title reveal"><span lang="pt">Quase fui para a Psicologia.</span><span lang="en">I almost went into Psychology.</span></h2>
         <p><span lang="pt">Terminei o ensino médio sem saber o que queria fazer. Passei um bom tempo dividido entre virar desenvolvedor e cursar Psicologia, até conhecer ciência de dados: um jeito de escrever código para entender como as pessoas se comportam.</span><span lang="en">I finished high school not knowing what I wanted to do. I spent a long time torn between becoming a developer and studying Psychology, until I found data science: a way to write code to understand how people behave.</span></p>
         <p><span lang="pt">Comecei a estudar por conta no início de 2024, entrei na faculdade em julho e, no fim de 2025, já trabalhava como analista de dados.</span><span lang="en">I started studying on my own in early 2024, began my degree that July and, by late 2025, was working as a data analyst.</span></p>
       </div>
@@ -610,16 +751,16 @@
 
 <section class="block contact" id="contato">
   <div class="wrap">
-    <div class="kicker"><span lang="pt">contato</span><span lang="en">contact</span></div>
-    <h2 class="sec-title"><span lang="pt">Vamos conversar.</span><span lang="en">Let's talk.</span></h2>
-    <p class="sec-lead"><span lang="pt">Me chama no LinkedIn ou manda um <span style="white-space:nowrap">e-mail</span>.</span><span lang="en">Reach me on LinkedIn or send me an email.</span></p>
+    <div class="kicker reveal"><span lang="pt">contato</span><span lang="en">contact</span></div>
+    <h2 class="sec-title reveal"><span lang="pt">Vamos conversar.</span><span lang="en">Let's talk.</span></h2>
+    <p class="sec-lead reveal"><span lang="pt">Me chama no LinkedIn ou manda um <span style="white-space:nowrap">e-mail</span>.</span><span lang="en">Reach me on LinkedIn or send me an email.</span></p>
     <div class="cta">
       <a class="btn primary" href="https://www.linkedin.com/in/danilocerqueiradados" target="_blank" rel="noopener"><span lang="pt">Falar no LinkedIn ↗</span><span lang="en">Message me on LinkedIn ↗</span></a>
       <!-- O endereço é montado pelo script no fim da página, para não ficar legível no HTML para robôs de spam. -->
       <a class="btn" id="email-btn" href="#contato"><span class="mail-text">e-mail</span></a>
       <noscript><span class="btn">danilocsantos2005 [arroba] gmail [ponto] com</span></noscript>
-      <a class="btn" lang="pt" href="assets/curriculo-danilo-cerqueira.pdf" target="_blank" rel="noopener">Currículo ↓</a><a class="btn" lang="en" href="assets/resume-danilo-cerqueira-en.pdf" target="_blank" rel="noopener">Resume ↓</a>
-      <a class="btn" lang="pt" href="assets/portfolio-danilo-cerqueira.pdf" target="_blank" rel="noopener">Portfólio em PDF ↓</a><a class="btn" lang="en" href="assets/portfolio-danilo-cerqueira-en.pdf" target="_blank" rel="noopener">Portfolio PDF ↓</a>
+      <a class="btn down" lang="pt" href="assets/curriculo-danilo-cerqueira.pdf" target="_blank" rel="noopener">Currículo <span class="arr">↓</span></a><a class="btn down" lang="en" href="assets/resume-danilo-cerqueira-en.pdf" target="_blank" rel="noopener">Resume <span class="arr">↓</span></a>
+      <a class="btn down" lang="pt" href="assets/portfolio-danilo-cerqueira.pdf" target="_blank" rel="noopener">Portfólio em PDF <span class="arr">↓</span></a><a class="btn down" lang="en" href="assets/portfolio-danilo-cerqueira-en.pdf" target="_blank" rel="noopener">Portfolio PDF <span class="arr">↓</span></a>
     </div>
   </div>
 </section>
@@ -658,6 +799,69 @@
     var addr = ['danilocsantos2005', ['gmail', 'com'].join('.')].join('@');
     a.href = 'mailto:' + addr;
     a.querySelector('.mail-text').textContent = addr;
+  })();
+  // Animações: entrada ao rolar e números contando. Respeita "reduzir movimento".
+  (function () {
+    var root = document.documentElement; root.classList.add('js');
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function count(el) {
+      var end = +el.getAttribute('data-count'), t0 = null, loc = root.getAttribute('data-lang') === 'en' ? 'en-US' : 'pt-BR';
+      function step(ts) { if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / 1600), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = Math.round(end * e).toLocaleString(loc); if (k < 1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    }
+    var els = document.querySelectorAll('.reveal');
+    if (reduce || !('IntersectionObserver' in window)) {
+      els.forEach(function (e) { e.classList.add('in'); });
+      document.querySelectorAll('[data-count]').forEach(function (e) { e.textContent = (+e.getAttribute('data-count')).toLocaleString(root.getAttribute('data-lang') === 'en' ? 'en-US' : 'pt-BR'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('in'); io.unobserve(en.target);
+        en.target.querySelectorAll('[data-count]').forEach(count);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+  // Movimento extra: título palavra por palavra, barra de progresso, listas em cascata.
+  (function () {
+    var root = document.documentElement, hero = document.querySelector('.hero');
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('.hero h1 > span').forEach(function (h) {
+      var i = 0;
+      (function wrap(node) {
+        Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+          if (n.nodeType === 3) {
+            var frag = document.createDocumentFragment();
+            n.textContent.split(/(\s+)/).forEach(function (part) {
+              if (!part) return;
+              if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+              var w = document.createElement('span'); w.className = 'w'; w.textContent = part;
+              w.style.transitionDelay = (0.08 + i++ * 0.07) + 's'; frag.appendChild(w);
+            });
+            n.parentNode.replaceChild(frag, n);
+          } else if (n.nodeType === 1) { wrap(n); }
+        });
+      })(h);
+    });
+    requestAnimationFrame(function () { requestAnimationFrame(function () { hero && hero.classList.add('ready'); }); });
+    document.querySelectorAll('.stagger').forEach(function (l) {
+      Array.prototype.forEach.call(l.children, function (c, k) { c.style.transitionDelay = (k * 0.08) + 's'; });
+    });
+    var bar = document.querySelector('.progress');
+    if (bar && !reduce) {
+      var tick = function () { var h = document.documentElement; var max = h.scrollHeight - h.clientHeight;
+        bar.style.transform = 'scaleX(' + (max > 0 ? h.scrollTop / max : 0) + ')'; };
+      addEventListener('scroll', tick, { passive: true }); tick();
+    }
+    if (reduce || !('IntersectionObserver' in window)) {
+      document.querySelectorAll('.stagger, .shot').forEach(function (e) { e.classList.add('in'); }); return;
+    }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }); }, { threshold: 0.1 });
+    document.querySelectorAll('.stagger, .shot').forEach(function (e) { io.observe(e); });
   })();
 </script>
 </body>
