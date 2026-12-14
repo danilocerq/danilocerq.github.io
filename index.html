@@ -232,8 +232,9 @@
   .edu-item { padding: 24px 0; }
   .edu-item .org { font-family: var(--mono); font-size: 12px; letter-spacing: 2px; color: var(--soft); }
   .edu-item h4 { font-family: var(--serif); font-weight: 400; font-size: 28px; letter-spacing: -0.01em; margin-top: 4px; }
-  .subjects { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-  .subjects li { font-size: 13px; padding: 6px 12px; border: 1px solid var(--line-2); color: var(--muted); }
+  .subjects { list-style: none; display: flex; flex-wrap: wrap; gap: 0 8px; margin-top: 18px; }
+  .subjects li.br { flex-basis: 100%; height: 0; padding: 0; border: 0; margin: 0 !important; }
+  .subjects li { margin-bottom: 8px; font-size: 13px; padding: 6px 12px; border: 1px solid var(--line-2); color: var(--muted); }
   .certs { list-style: none; }
   .certs li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
   .certs small { font-family: var(--mono); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--soft); white-space: nowrap; }
@@ -267,8 +268,8 @@
   @keyframes marquee { to { transform: translateX(-50%); } }
   .js .stagger > * { opacity: 0; transform: translateY(14px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
   .js .stagger.in > * { opacity: 1; transform: none; }
-  .js .shot { clip-path: inset(0 0 100% 0); transition: clip-path 1.2s cubic-bezier(.7,0,.2,1); }
-  .js .shot.in { clip-path: inset(0 0 0 0); }
+  .js .shot img { clip-path: inset(0 0 100% 0); transition: clip-path 1.2s cubic-bezier(.7,0,.2,1), transform .3s ease; }
+  .js .shot.in img { clip-path: inset(0 0 0 0); }
   .btn .arr { display: inline-block; transition: transform .25s; }
   .btn:hover .arr { transform: translate(2px, -2px); }
   .btn.down:hover .arr { transform: translateY(3px); }
@@ -276,7 +277,7 @@
   .decisions li:hover { border-color: var(--line-2); background: var(--card-2); transform: translateX(4px); }
   @media (prefers-reduced-motion: reduce) {
     .js .hero h1 .w, .js .hero .eyebrow, .js .hero .lead, .js .hero .cta, .js .certline img, .js .stagger > * { opacity: 1; transform: none; filter: none; transition: none; }
-    .js .portrait > img, .js .shot { clip-path: none; transition: none; }
+    .js .portrait > img, .js .shot img { clip-path: none; transition: none; }
     .marquee-track { animation: none; } .progress { display: none; }
   }
   @media (max-width: 900px) {
@@ -697,6 +698,7 @@
             <li><span lang="pt">Visão Computacional</span><span lang="en">Computer Vision</span></li>
             <li><span lang="pt">Processamento de Linguagem Natural</span><span lang="en">Natural Language Processing</span></li>
             <li><span lang="pt">Aprendizado por Reforço</span><span lang="en">Reinforcement Learning</span></li>
+            <li class="br" aria-hidden="true"></li>
             <li>Big Data</li>
             <li>Cloud Computing</li>
           </ul>
