@@ -78,7 +78,7 @@ const ROMAN={7:'VII',8:'VIII',9:'IX',10:'X',11:'XI',12:'XII',13:'XIII',14:'XIV',
 const fmtDay=doy=>{const d=new Date(Y0+Math.round(doy)*864e5),m=TXT[lang].months[d.getUTCMonth()];return lang==='en'?`${m} ${d.getUTCDate()}`:`${d.getUTCDate()} ${m}`};
 const fmtH=h=>{h=((h%24)+24)%24;const a=Math.floor(h),b=Math.floor((h-a)*60);return `${String(a).padStart(2,'0')}:${String(b).padStart(2,'0')}`};
 
-let W=0,H=0,cx,cy,R,s,T={...NOW},mouse=null,hover=null;
+let W=0,H=0,cx,cy,R,s,T={...NOW},mouse=null,hover=null,u=1;
 const sq=0.42; // achatamento da perspectiva do chão
 const UNIT=0.34/382; // comprimento da sombra por unidade de altura do obelisco, em frações de R, por cotangente
 /* no celular o mostrador sai do fundo fixo e entra no fluxo do topo (#dialslot), com composição própria */
@@ -88,7 +88,7 @@ MQ.addEventListener('change',()=>{place();layout();});place();
 function layout(){
   const r=c.getBoundingClientRect();W=r.width;H=r.height;c.width=Math.round(W*DPR);c.height=Math.round(H*DPR);
   if(mob){cx=W/2;cy=H*0.62;R=Math.min(W*0.43,H*0.62);}else{cx=W/2;cy=H*0.6;R=Math.min(W*0.38,H*0.5);}
-  s=R/760;staticKey='';dirty=true;
+  u=parseFloat(getComputedStyle(root).fontSize)/16||1;s=R/760;staticKey='';dirty=true;
 }
 const G=(X,Z)=>[cx+X,cy-Z*sq];
 function tip(doy,h){const {alt,az}=sun(at(doy,h));if(alt<rad(5))return null;const len=R*0.34/Math.tan(alt);if(len>R*1.1)return null;const a=az+Math.PI;return {X:30*s+Math.sin(a)*len,Z:Math.cos(a)*len};}
@@ -98,10 +98,10 @@ const layer=document.createElement('canvas'),lx=layer.getContext('2d');let label
 function label(ctx,t,x0,y0){ctx.save();ctx.lineJoin='round';ctx.lineWidth=3;ctx.strokeStyle='rgba(10,10,10,.7)';ctx.strokeText(t,x0,y0);ctx.restore();ctx.fillText(t,x0,y0);}
 function overlaps(b){return labelBoxes.some(o=>b.x<o.x+o.w&&b.x+b.w>o.x&&b.y<o.y+o.h&&b.y+b.h>o.y);}
 function menuBoxes(){ // espaço reservado para as legendas do menu, para nada ficar por cima delas
-  x.font='500 12px "Space Grotesk",sans-serif';
+  x.font=`500 ${12*u}px "Space Grotesk",sans-serif`;
   return MENU.map(m=>{const p=tip(m.doy,m.h);if(!p)return null;const q=G(p.X,p.Z);m.q=q;
     if(mob)return {x:q[0]-20,y:q[1]-30,w:40,h:36};
-    const w=Math.max(x.measureText(TXT[lang].menu[m.id].toUpperCase()).width+30,96);return {x:q[0]-w/2,y:q[1]-46,w,h:52};}).filter(Boolean);
+    const w=Math.max(x.measureText(TXT[lang].menu[m.id].toUpperCase()).width+30*u,96*u);return {x:q[0]-w/2,y:q[1]-46*u,w,h:52*u};}).filter(Boolean);
 }
 function buildStatic(){
   layer.width=c.width;layer.height=c.height;lx.setTransform(DPR,0,0,DPR,0,0);lx.clearRect(0,0,W,H);
@@ -118,17 +118,17 @@ function buildStatic(){
     lx.strokeStyle='rgba(244,242,236,.13)';lx.beginPath();pts.forEach((q,i)=>i?lx.lineTo(q[0],q[1]):lx.moveTo(q[0],q[1]));lx.stroke();}
   if(mob){staticKey=`${W}x${H}:${lang}:m`;return;} // no celular as datas e as horas ficam na legenda em HTML
   // legendas das datas: uma coluna alinhada pela direita, logo antes do começo de cada linha
-  lx.font='400 10px "JetBrains Mono",monospace';lx.fillStyle='#b3b1ab';lx.textBaseline='middle';lx.textAlign='right';
+  lx.font=`400 ${10*u}px "JetBrains Mono",monospace`;lx.fillStyle='#b3b1ab';lx.textBaseline='middle';lx.textAlign='right';
   const starts=LINES.filter(Ln=>Ln.pts.length);const xr=Math.min(...starts.map(Ln=>Ln.pts[0][0]))-10;
   const xl=Math.max(...starts.map(Ln=>Ln.pts[Ln.pts.length-1][0]))+10; // coluna de reserva, alinhada pela esquerda, depois do fim das linhas
   for(const Ln of starts){const t=Ln.eq?TXT[lang].eq:fmtDay(Ln.doy),w=lx.measureText(t).width,y0=Ln.pts[0][1],y1=Ln.pts[Ln.pts.length-1][1];let done=false;
-    for(const dy of [0,-12,12]){const box={x:xr-w-3,y:y0+dy-8,w:w+6,h:16};if(xr-w<4||overlaps(box))continue;lx.textAlign='right';label(lx,t,xr,y0+dy);labelBoxes.push(box);done=true;break;}
-    if(!done){const sx=Ln.pts[0][0]+2,sy=y0-12,box={x:sx-3,y:sy-8,w:w+6,h:16};if(sx+w<W-4&&!overlaps(box)){lx.textAlign='left';label(lx,t,sx,sy);labelBoxes.push(box);done=true;}} // logo acima do começo da linha
-    if(!done)for(const dy of [0,-12,12]){const box={x:xl-3,y:y1+dy-8,w:w+6,h:16};if(xl+w>W-4||overlaps(box))continue;lx.textAlign='left';label(lx,t,xl,y1+dy);labelBoxes.push(box);break;}}
+    for(const dy of [0,-12*u,12*u]){const box={x:xr-w-3,y:y0+dy-8*u,w:w+6,h:16*u};if(xr-w<4||overlaps(box))continue;lx.textAlign='right';label(lx,t,xr,y0+dy);labelBoxes.push(box);done=true;break;}
+    if(!done){const sx=Ln.pts[0][0]+2,sy=y0-12*u,box={x:sx-3,y:sy-8*u,w:w+6,h:16*u};if(sx+w<W-4&&!overlaps(box)){lx.textAlign='left';label(lx,t,sx,sy);labelBoxes.push(box);done=true;}} // logo acima do começo da linha
+    if(!done)for(const dy of [0,-12*u,12*u]){const box={x:xl-3,y:y1+dy-8*u,w:w+6,h:16*u};if(xl+w>W-4||overlaps(box))continue;lx.textAlign='left';label(lx,t,xl,y1+dy);labelBoxes.push(box);break;}}
   // algarismos das horas, na ponta da linha de junho (a de baixo), se houver espaço
-  lx.font='500 10px "Space Grotesk",sans-serif';lx.fillStyle='#a9a7a1';lx.textAlign='center';
-  for(const h in hourPts){const q=hourPts[h][hourPts[h].length-1],w=lx.measureText(ROMAN[h]).width,box={x:q[0]-w/2-2,y:q[1]+6,w:w+4,h:14};
-    if(overlaps(box))continue;lx.textBaseline='top';label(lx,ROMAN[h],q[0],q[1]+8);labelBoxes.push(box);}
+  lx.font=`500 ${10*u}px "Space Grotesk",sans-serif`;lx.fillStyle='#a9a7a1';lx.textAlign='center';
+  for(const h in hourPts){const q=hourPts[h][hourPts[h].length-1],w=lx.measureText(ROMAN[h]).width,box={x:q[0]-w/2-2,y:q[1]+6*u,w:w+4,h:14*u};
+    if(overlaps(box))continue;lx.textBaseline='top';label(lx,ROMAN[h],q[0],q[1]+8*u);labelBoxes.push(box);}
   staticKey=`${W}x${H}:${lang}`;
 }
 
@@ -217,14 +217,14 @@ function frame(){
   if(day)shadows(S);
   // menu do mostrador
   hover=null;
-  MENU.forEach((m,i)=>{if(!m.q)return;const q=m.q;const near=mouse&&Math.hypot(mouse[0]-q[0],mouse[1]-q[1])<44;if(near)hover=m;
+  MENU.forEach((m,i)=>{if(!m.q)return;const q=m.q;const near=mouse&&Math.hypot(mouse[0]-q[0],mouse[1]-q[1])<44*u;if(near)hover=m;
     const on=near||g0.i===i+1;
     x.fillStyle=on?'#f4f2ec':'#8f8d87';x.beginPath();x.arc(q[0],q[1],on?4.5:3,0,7);x.fill();
     x.textAlign='center';x.textBaseline='alphabetic';
-    if(mob){x.font='400 17px "Instrument Serif",serif';x.fillStyle=on?'#f4f2ec':'#c9c7c1';label(x,m.r,q[0],q[1]-11);return;} // celular: só o algarismo; o nome está na legenda logo abaixo
-    x.font='500 12px "Space Grotesk",sans-serif';x.letterSpacing='2.5px';x.fillStyle=on?'#f4f2ec':'#c9c7c1';
-    label(x,Tx.menu[m.id].toUpperCase(),q[0],q[1]-16);
-    x.font='400 10px "JetBrains Mono",monospace';x.letterSpacing='1px';x.fillStyle=on?'#d2d0ca':'#a9a7a1';label(x,`${m.r} · ${fmtDay(m.doy)}`,q[0],q[1]-31);x.letterSpacing='0px';});
+    if(mob){x.font=`400 ${17*u}px "Instrument Serif",serif`;x.fillStyle=on?'#f4f2ec':'#c9c7c1';label(x,m.r,q[0],q[1]-11);return;} // celular: só o algarismo; o nome está na legenda logo abaixo
+    x.font=`500 ${12*u}px "Space Grotesk",sans-serif`;x.letterSpacing=`${2.5*u}px`;x.fillStyle=on?'#f4f2ec':'#c9c7c1';
+    label(x,Tx.menu[m.id].toUpperCase(),q[0],q[1]-16*u);
+    x.font=`400 ${10*u}px "JetBrains Mono",monospace`;x.letterSpacing='1px';x.fillStyle=on?'#d2d0ca':'#a9a7a1';label(x,`${m.r} · ${fmtDay(m.doy)}`,q[0],q[1]-31*u);x.letterSpacing='0px';});
   // sol: fica atrás dos obeliscos quando está ao norte (no fundo da cena)
   const drawSun=()=>{if(!day)return;const q=sky(S.alt,S.az,R*1.15),r=5+6*k,gr=x.createRadialGradient(q[0],q[1],0,q[0],q[1],r*5);
     gr.addColorStop(0,'rgba(255,252,240,1)');gr.addColorStop(.2,'rgba(244,242,236,.45)');gr.addColorStop(1,'rgba(244,242,236,0)');x.fillStyle=gr;x.beginPath();x.arc(q[0],q[1],r*5,0,7);x.fill();};
