@@ -17,7 +17,7 @@
   --bg:#0a0a0a;--ink:#f4f2ec;--mut:#a9a7a1;--soft:#8a8882;--line:rgba(244,242,236,.12);--line2:rgba(244,242,236,.24);
   --serif:"Instrument Serif",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,monospace;--grot:"Space Grotesk",system-ui,sans-serif;
   /* grade: margem esquerda, largura da coluna de texto; o relógio ocupa o resto */
-  --L:max(40px,calc(50vw - 600px));--mw:clamp(460px,47vw,780px);--pad:56px
+  --mw:clamp(460px,47vw,780px);--pad:56px;--L:max(40px,calc(var(--mw) - var(--pad) - 620px))
 }
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
