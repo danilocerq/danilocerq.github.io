@@ -1,4 +1,4 @@
-/* Portfólio · Danilo Cerqueira
+/* Portfólio, Danilo Cerqueira
    1) idioma, entradas suaves, ampliar imagens, e-mail
    2) relógio de sol: os obeliscos fazem sombra pela posição real do sol no Rio;
       cada seção mora num dia e numa hora do ano, e a rolagem leva o sol até lá. */
@@ -8,14 +8,14 @@ const $=id=>document.getElementById(id);
 
 /* ---------- textos usados só pelo relógio (o resto está no HTML) ---------- */
 const TXT={
-  pt:{rio:'no Rio',sim:'simulado',alt:a=>`sol a ${a}° do horizonte`,night:'noite · sol abaixo do horizonte',
+  pt:{rio:'no Rio',sim:'simulado',alt:a=>`sol a ${a}° do horizonte`,night:'noite, sol abaixo do horizonte',
       idle:'role a página: o sol vai até a hora de cada seção',on:t=>`clique para ir a ${t}`,
-      months:['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],eq:'20 mar · 22 set',
+      months:['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],eq:'20 mar, 22 set',
       menu:{topo:'Início',pipeline:'Projetos',experiencia:'Experiência',sobre:'Sobre',contato:'Contato'},
       live:t=>`Seção: ${t}`,zoom:'Ampliar imagem: '},
-  en:{rio:'in Rio',sim:'simulated',alt:a=>`sun ${a}° above the horizon`,night:'night · sun below the horizon',
+  en:{rio:'in Rio',sim:'simulated',alt:a=>`sun ${a}° above the horizon`,night:'night, sun below the horizon',
       idle:'scroll the page: the sun travels to each section’s hour',on:t=>`click to go to ${t}`,
-      months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],eq:'Mar 20 · Sep 22',
+      months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],eq:'Mar 20, Sep 22',
       menu:{topo:'Home',pipeline:'Projects',experiencia:'Experience',sobre:'About',contato:'Contact'},
       live:t=>`Section: ${t}`,zoom:'Enlarge image: '}
 };
@@ -39,10 +39,11 @@ document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 
 /* ---------- ampliar imagens ---------- */
 const zoom=$('zoom'),zimg=zoom.querySelector('img');let lastShot=null;
-function closeZoom(){zoom.classList.remove('on');if(lastShot)lastShot.focus();}
-document.querySelectorAll('[data-zoom]').forEach(b=>b.addEventListener('click',()=>{lastShot=b;zimg.src=b.dataset.zoom;zoom.classList.add('on');$('zclose').focus();}));
+const behind=()=>[...document.body.children].filter(e=>e!==zoom&&e.tagName!=='SCRIPT');
+function closeZoom(){zoom.classList.remove('on');behind().forEach(e=>e.inert=false);if(lastShot)lastShot.focus();}
+document.querySelectorAll('[data-zoom]').forEach(b=>b.addEventListener('click',()=>{lastShot=b;zimg.src=b.dataset.zoom;zoom.classList.add('on');behind().forEach(e=>e.inert=true);$('zclose').focus();}));
 zoom.addEventListener('click',e=>{if(e.target!==zimg||true)closeZoom();});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&zoom.classList.contains('on'))closeZoom();});
+addEventListener('keydown',e=>{if(e.key==='Tab'&&zoom.classList.contains('on')){e.preventDefault();$('zclose').focus();}if(e.key==='Escape'&&zoom.classList.contains('on'))closeZoom();});
 
 /* ---------- e-mail montado no clique (fora do alcance de robôs) ---------- */
 $('mailBtn').addEventListener('click',()=>{const m=['danilocsantos2005','gmail.com'].join('@');$('mail').innerHTML=`<a href="mailto:${m}">${m}</a>`;});
@@ -101,7 +102,7 @@ function menuBoxes(){ // espaço reservado para as legendas do menu, para nada f
   x.font=`500 ${12*u}px "Space Grotesk",sans-serif`;
   return MENU.map(m=>{const p=tip(m.doy,m.h);if(!p)return null;const q=G(p.X,p.Z);m.q=q;
     if(mob)return {x:q[0]-20,y:q[1]-30,w:40,h:36};
-    const w=Math.max(x.measureText(TXT[lang].menu[m.id].toUpperCase()).width+30*u,96*u);return {x:q[0]-w/2,y:q[1]-46*u,w,h:52*u};}).filter(Boolean);
+    const w=Math.max(x.measureText(TXT[lang].menu[m.id]).width+30*u,96*u);return {x:q[0]-w/2,y:q[1]-46*u,w,h:52*u};}).filter(Boolean);
 }
 function buildStatic(){
   layer.width=c.width;layer.height=c.height;lx.setTransform(DPR,0,0,DPR,0,0);lx.clearRect(0,0,W,H);
@@ -118,7 +119,7 @@ function buildStatic(){
     lx.strokeStyle='rgba(244,242,236,.13)';lx.beginPath();pts.forEach((q,i)=>i?lx.lineTo(q[0],q[1]):lx.moveTo(q[0],q[1]));lx.stroke();}
   if(mob){staticKey=`${W}x${H}:${lang}:m`;return;} // no celular as datas e as horas ficam na legenda em HTML
   // legendas das datas: uma coluna alinhada pela direita, logo antes do começo de cada linha
-  lx.font=`400 ${10*u}px "JetBrains Mono",monospace`;lx.fillStyle='#b3b1ab';lx.textBaseline='middle';lx.textAlign='right';
+  lx.font=`400 ${10*u}px "Space Grotesk",monospace`;lx.fillStyle='#b3b1ab';lx.textBaseline='middle';lx.textAlign='right';
   const starts=LINES.filter(Ln=>Ln.pts.length);const xr=Math.min(...starts.map(Ln=>Ln.pts[0][0]))-10;
   const xl=Math.max(...starts.map(Ln=>Ln.pts[Ln.pts.length-1][0]))+10; // coluna de reserva, alinhada pela esquerda, depois do fim das linhas
   for(const Ln of starts){const t=Ln.eq?TXT[lang].eq:fmtDay(Ln.doy),w=lx.measureText(t).width,y0=Ln.pts[0][1],y1=Ln.pts[Ln.pts.length-1][1];let done=false;
@@ -223,8 +224,8 @@ function frame(){
     x.textAlign='center';x.textBaseline='alphabetic';
     if(mob){x.font=`400 ${17*u}px "Instrument Serif",serif`;x.fillStyle=on?'#f4f2ec':'#c9c7c1';label(x,m.r,q[0],q[1]-11);return;} // celular: só o algarismo; o nome está na legenda logo abaixo
     x.font=`500 ${12*u}px "Space Grotesk",sans-serif`;x.letterSpacing=`${2.5*u}px`;x.fillStyle=on?'#f4f2ec':'#c9c7c1';
-    label(x,Tx.menu[m.id].toUpperCase(),q[0],q[1]-16*u);
-    x.font=`400 ${10*u}px "JetBrains Mono",monospace`;x.letterSpacing='1px';x.fillStyle=on?'#d2d0ca':'#a9a7a1';label(x,`${m.r} · ${fmtDay(m.doy)}`,q[0],q[1]-31*u);x.letterSpacing='0px';});
+    label(x,Tx.menu[m.id],q[0],q[1]-16*u);
+    x.font=`400 ${10*u}px "Space Grotesk",monospace`;x.letterSpacing='1px';x.fillStyle=on?'#d2d0ca':'#a9a7a1';label(x,`${m.r}, ${fmtDay(m.doy)}`,q[0],q[1]-31*u);x.letterSpacing='0px';});
   // sol: fica atrás dos obeliscos quando está ao norte (no fundo da cena)
   const drawSun=()=>{if(!day)return;const q=sky(S.alt,S.az,R*1.15),r=5+6*k,gr=x.createRadialGradient(q[0],q[1],0,q[0],q[1],r*5);
     gr.addColorStop(0,'rgba(255,252,240,1)');gr.addColorStop(.2,'rgba(244,242,236,.45)');gr.addColorStop(1,'rgba(244,242,236,0)');x.fillStyle=gr;x.beginPath();x.arc(q[0],q[1],r*5,0,7);x.fill();};
@@ -237,7 +238,7 @@ function frame(){
   if(!north)drawSun();
   // metadados
   const real=g0.i===0&&scrollY<innerHeight*0.3;
-  hud.t.textContent=`${fmtDay(T.doy)} · ${fmtH(T.h)} ${Tx.rio}`+(real?'':' · '+Tx.sim);
+  hud.t.textContent=`${fmtDay(T.doy)}, ${fmtH(T.h)} ${Tx.rio}`+(real?'':', '+Tx.sim);
   hud.a.textContent=day?Tx.alt(Math.round(deg(S.alt))):Tx.night;
   hud.h.textContent=hover?Tx.on(Tx.menu[hover.id].toLowerCase()):Tx.idle;
   c.style.cursor=hover?'pointer':'default';
